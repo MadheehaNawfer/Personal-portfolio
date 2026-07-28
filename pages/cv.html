@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Madheeha</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/cv.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="../index.html" class="nav-logo">MADHEEHA<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="cv.html" class="active">CV</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <p class="section-label">My Resume</p>
+    <h1>My <em>CV</em></h1>
+    <p class="page-hero-sub">View or download my full resume</p>
+    <div class="cv-hero-btns">
+      <a href="../images/madheecv.pdf"
+        id="viewCvBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary">
+        View CV
+      </a>
+      <a href="../images/madheecv.pdf"
+        id="downloadCvBtn"
+        download="Madheeha_CV.pdf"
+        class="btn btn-outline">
+        Download CV
+      </a>
+    </div>
+  </section>
+
+ 
+  <script src="../js/main.js"></script>
+  <script>
+    // Force-download the PDF via blob, bypassing browsers that ignore
+    // the native `download` attribute for PDF files.
+    const downloadBtn = document.getElementById('downloadCvBtn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const url = downloadBtn.getAttribute('href');
+        try {
+          const response = await fetch(url);
+          const blob = await response.blob();
+          const blobUrl = window.URL.createObjectURL(blob);
+          const tempLink = document.createElement('a');
+          tempLink.href = blobUrl;
+          tempLink.download = 'Madheeha_CV.pdf';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+          window.URL.revokeObjectURL(blobUrl);
+        } catch (err) {
+          window.location.href = url;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
