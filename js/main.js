@@ -89,6 +89,19 @@ window.addEventListener('load', () => {
   }
 });
 
+/* ══ SCROLL REVEAL ══ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .stagger-grid').forEach(el => {
+  revealObserver.observe(el);
+});
+
 /* ══ PARTICLES ══ */
 const particleContainer = document.querySelector('.particles');
 if (particleContainer) {

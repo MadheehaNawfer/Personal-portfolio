@@ -77,6 +77,144 @@
   margin-top: 0.5rem;
 }
 
+/* ── ERROR FEEDBACK ── */
+.form-feedback {
+  display: none;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: white;
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s var(--ease) forwards;
+}
+.form-feedback.show { display: flex; }
+
+.form-feedback-error {
+  border: 1px solid rgba(184,90,90,0.3);
+  background: rgba(184,90,90,0.06);
+}
+
+.feedback-icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.form-feedback-error .feedback-icon {
+  background: #B85A5A;
+  color: white;
+}
+.feedback-icon svg {
+  width: 22px; height: 22px;
+}
+
+.form-feedback h3 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+.form-feedback-error h3 { color: #B85A5A; }
+
+.form-feedback p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.form-feedback-error p a {
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+/* ── SUCCESS CARD (redesigned, centered, animated checkmark) ── */
+.form-success-card {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(74,156,107,0.08), rgba(184,145,106,0.05));
+  border: 1px solid rgba(74,156,107,0.25);
+  border-radius: 24px;
+  padding: 3.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.form-success-card.show {
+  display: flex;
+  animation: successCardIn 0.5s var(--ease) forwards;
+}
+@keyframes successCardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.success-check-wrap { margin-bottom: 1.5rem; }
+.success-check-circle { width: 84px; height: 84px; }
+.success-check-circle-bg {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: circleDraw 0.7s var(--ease) 0.1s forwards;
+}
+.success-check-mark {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: checkDraw 0.4s var(--ease) 0.6s forwards;
+}
+@keyframes circleDraw { to { stroke-dashoffset: 0; } }
+@keyframes checkDraw  { to { stroke-dashoffset: 0; } }
+
+.form-success-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) 0.75s forwards;
+}
+.form-success-card .wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveHand 1.8s ease-in-out 1.2s infinite;
+}
+@keyframes waveHand {
+  0%, 100%  { transform: rotate(0deg); }
+  15%       { transform: rotate(14deg); }
+  30%       { transform: rotate(-8deg); }
+  45%       { transform: rotate(14deg); }
+  60%       { transform: rotate(-4deg); }
+  75%       { transform: rotate(10deg); }
+}
+.form-success-card p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 380px;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) 0.9s forwards;
+}
+.form-success-card .btn {
+  opacity: 0;
+  animation: fadeUp 0.6s var(--ease) 1.05s forwards;
+}
+
+.contact-form .btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
 /* ── RIGHT: INFO ── */
 .contact-right {
   display: flex;
@@ -123,5 +261,12 @@
   .contact-inner {
     grid-template-columns: 1fr;
     gap: 3rem;
+  }
+}
+@media (max-width: 480px) {
+  .contact-form .btn {
+    width: 100%;
+    justify-content: center;
+    align-self: stretch;
   }
 }

@@ -454,6 +454,38 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+.reveal-delay-1.visible { transition-delay: 0.15s; }
+.reveal-delay-2.visible { transition-delay: 0.3s; }
+
+/* ── STAGGERED GRID REVEAL ── */
+.stagger-grid > * {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.stagger-grid.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stagger-grid.visible > *:nth-child(1) { transition-delay: 0.05s; }
+.stagger-grid.visible > *:nth-child(2) { transition-delay: 0.15s; }
+.stagger-grid.visible > *:nth-child(3) { transition-delay: 0.25s; }
+.stagger-grid.visible > *:nth-child(4) { transition-delay: 0.35s; }
+.stagger-grid.visible > *:nth-child(5) { transition-delay: 0.45s; }
+.stagger-grid.visible > *:nth-child(6) { transition-delay: 0.55s; }
+.stagger-grid.visible > *:nth-child(n+7) { transition-delay: 0.6s; }
+
+/* ── MICRO-INTERACTIONS ── */
+.btn { will-change: transform; }
+.btn:active { transform: scale(0.96); }
+
+.navbar {
+  animation: navFadeIn 0.9s var(--ease) both;
+}
+@keyframes navFadeIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
 /* ══ MOBILE ══ */
 @media (max-width: 768px) {
@@ -486,5 +518,15 @@ footer {
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .intro-name {
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+  }
+  .btn {
+    padding: 0.75rem 1.6rem;
+    font-size: 0.7rem;
   }
 }

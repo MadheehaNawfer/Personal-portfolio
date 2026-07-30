@@ -27,6 +27,13 @@
 .project-img {
   height: 200px;
   width: 100%;
+  overflow: hidden;
+}
+.project-img img {
+  transition: transform 0.6s var(--ease);
+}
+.project-card:hover .project-img img {
+  transform: scale(1.08);
 }
 .project-body {
   padding: 1.75rem;

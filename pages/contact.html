@@ -41,30 +41,64 @@
         <p class="section-label">Send A Message</p>
         <h2 class="contact-form-title">Say <em>Hello.</em></h2>
 
-        <form class="contact-form" action="mailto:madheehanawfer@gmail.com" method="POST" enctype="text/plain">
+        <!-- SUCCESS MESSAGE (hidden by default) -->
+        <div class="form-success-card" id="formSuccess">
+          <div class="success-check-wrap">
+            <svg class="success-check-circle" viewBox="0 0 80 80">
+              <circle class="success-check-circle-bg" cx="40" cy="40" r="36"/>
+              <path class="success-check-mark" d="M23 41 L34 52 L57 27"/>
+            </svg>
+          </div>
+          <h3>Message Sent<span class="wave">👋</span></h3>
+          <p>Thanks so much for reaching out , your message has landed
+          safely in my inbox. I'll get back to you shortly. 
+          Talk soon!</p>
+          <button type="button" class="btn btn-outline" id="sendAnotherBtn">Send Another Message</button>
+        </div>
+
+        <!-- ERROR MESSAGE (hidden by default) -->
+        <div class="form-feedback form-feedback-error" id="formError">
+          <div class="feedback-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <h3>Something Went Wrong</h3>
+          <p>Your message couldn't be sent. Please try again,
+          or email me directly at
+          <a href="mailto:madheehanawfer@gmail.com">madheehanawfer@gmail.com</a>.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xojgbola" method="POST">
+          <input type="hidden" name="_subject" value="New message from Portfolio Contact Form" />
+
           <div class="form-row">
             <label for="name">Name</label>
-            <input type="text" id="name" name="Name" placeholder="Your full name" required />
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
           </div>
           <div class="form-row">
             <label for="email">Email</label>
-            <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
           </div>
           <div class="form-row">
             <label for="subject">Subject</label>
-            <input type="text" id="subject" name="Subject" placeholder="What's this about?" required />
+            <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
           </div>
           <div class="form-row">
             <label for="message">Message</label>
-            <textarea id="message" name="Message" rows="6" placeholder="Tell me a bit about your project..." required></textarea>
+            <textarea id="message" name="message" rows="6" placeholder="Tell me a bit about your project..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+          </button>
         </form>
       </div>
 
-      
+   
 
-        <div class="contact-socials">
+        <div class="contact-socials stagger-grid">
           <a href="mailto:madheehanawfer@gmail.com" class="footer-contact-item">
             <div class="footer-contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -169,5 +203,54 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+    // Submit the contact form to Formspree via fetch (AJAX), so the
+    // visitor stays on the page and sees a styled thank-you message
+    // instead of being redirected to Formspree's plain confirmation page.
+    const contactForm  = document.getElementById('contactForm');
+    const formSuccess  = document.getElementById('formSuccess');
+    const formError    = document.getElementById('formError');
+    const submitBtn    = document.getElementById('submitBtn');
+    const sendAnotherBtn = document.getElementById('sendAnotherBtn');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        formSuccess.classList.remove('show');
+        formError.classList.remove('show');
+        submitBtn.disabled = true;
+        submitBtn.querySelector('.btn-text').textContent = 'Sending...';
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (response.ok) {
+            contactForm.reset();
+            contactForm.style.display = 'none';
+            formSuccess.classList.add('show');
+          } else {
+            formError.classList.add('show');
+          }
+        } catch (err) {
+          formError.classList.add('show');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('.btn-text').textContent = 'Send Message';
+        }
+      });
+    }
+
+    if (sendAnotherBtn) {
+      sendAnotherBtn.addEventListener('click', () => {
+        formSuccess.classList.remove('show');
+        contactForm.style.display = 'flex';
+      });
+    }
+  </script>
 </body>
 </html>
